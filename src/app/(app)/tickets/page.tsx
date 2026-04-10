@@ -1,25 +1,35 @@
-import prisma from "@/lib/prisma.server";
+import Link from 'next/link'
+import prisma from '@/lib/prisma.server'
 
 export default async function TicketsPage() {
   const tickets = await prisma.ticket.findMany({
-    orderBy: { createdAt: "desc" },
+    orderBy: { createdAt: 'desc' },
     include: {
       requester: true,
       assignee: true,
       comments: {
-        orderBy: { createdAt: "desc" },
+        orderBy: { createdAt: 'desc' },
         take: 1,
       },
     },
-  });
+  })
 
   return (
     <section>
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold tracking-tight">Tickets</h2>
-        <p className="mt-2 text-slate-600">
-          First database-backed screen using Prisma + PostgreSQL.
-        </p>
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight">Tickets</h2>
+          <p className="mt-2 text-slate-600">
+            First database-backed screen using Prisma + PostgreSQL.
+          </p>
+        </div>
+
+        <Link
+          href="/tickets/new"
+          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+        >
+          New ticket
+        </Link>
       </div>
 
       <div className="space-y-4">
@@ -32,7 +42,7 @@ export default async function TicketsPage() {
               <div>
                 <h3 className="text-lg font-semibold">{ticket.title}</h3>
                 <p className="mt-1 text-sm text-slate-600">
-                  {ticket.description ?? "No description provided."}
+                  {ticket.description ?? 'No description provided.'}
                 </p>
               </div>
 
@@ -44,16 +54,16 @@ export default async function TicketsPage() {
 
             <div className="mt-4 grid gap-2 text-sm text-slate-600 md:grid-cols-3">
               <p>
-                <span className="font-medium text-slate-800">Requester:</span>{" "}
+                <span className="font-medium text-slate-800">Requester:</span>{' '}
                 {ticket.requester.name}
               </p>
               <p>
-                <span className="font-medium text-slate-800">Assignee:</span>{" "}
-                {ticket.assignee?.name ?? "Unassigned"}
+                <span className="font-medium text-slate-800">Assignee:</span>{' '}
+                {ticket.assignee?.name ?? 'Unassigned'}
               </p>
               <p>
-                <span className="font-medium text-slate-800">Comments:</span>{" "}
-                {ticket.comments.length > 0 ? "Has activity" : "No comments yet"}
+                <span className="font-medium text-slate-800">Comments:</span>{' '}
+                {ticket.comments.length > 0 ? 'Has activity' : 'No comments yet'}
               </p>
             </div>
           </article>
@@ -66,5 +76,5 @@ export default async function TicketsPage() {
         )}
       </div>
     </section>
-  );
+  )
 }
