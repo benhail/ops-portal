@@ -20,7 +20,7 @@ export default async function TicketsPage() {
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Tickets</h2>
           <p className="mt-2 text-slate-600">
-            First database-backed screen using Prisma + PostgreSQL.
+            Ticket listing with links to detail and edit workflows.
           </p>
         </div>
 
@@ -40,7 +40,12 @@ export default async function TicketsPage() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-lg font-semibold">{ticket.title}</h3>
+                <Link
+                  href={`/tickets/${ticket.id}`}
+                  className="text-lg font-semibold text-slate-900 hover:underline"
+                >
+                  {ticket.title}
+                </Link>
                 <p className="mt-1 text-sm text-slate-600">
                   {ticket.description ?? 'No description provided.'}
                 </p>
@@ -65,6 +70,21 @@ export default async function TicketsPage() {
                 <span className="font-medium text-slate-800">Comments:</span>{' '}
                 {ticket.comments.length > 0 ? 'Has activity' : 'No comments yet'}
               </p>
+            </div>
+
+            <div className="mt-4 flex gap-3">
+              <Link
+                href={`/tickets/${ticket.id}`}
+                className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700"
+              >
+                View
+              </Link>
+              <Link
+                href={`/tickets/${ticket.id}/edit`}
+                className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700"
+              >
+                Edit
+              </Link>
             </div>
           </article>
         ))}
